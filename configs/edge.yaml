@@ -1,0 +1,85 @@
+# CPU-only edge config (bonus challenge).
+# Targets ≥5 FPS on a typical 16-core x86 server CPU at 480p.
+
+io:
+  temp_dir: "/tmp/anonymiser_cache"
+  ytdlp_format: "best[height<=480][ext=mp4]/best"
+  output_codec: "libx264"
+  output_crf: 23
+  preserve_audio: true
+
+device:
+  use_cuda: false
+  fp16: false
+  batch_size: 1
+
+face:
+  enabled: true
+  primary_model: "yolov8n-face-lindevs.pt"   # INT8 ONNX via edge_quantise.py
+  fallback_model: ""                            # disable RetinaFace on CPU
+  conf_threshold: 0.4
+  min_size_px: 8
+  pad_ratio: 0.15
+  iou_nms: 0.5
+
+text:
+  enabled: true
+  ocr_engine: "paddleocr_mobile"                # lighter PP-OCRv4 mobile bundle
+  ocr_lang: "ml"
+  ocr_det_threshold: 0.4
+  ocr_rec_threshold: 0.7
+  min_box_area_px: 100
+  brand_signals:
+    use_ner: false                              # spaCy transformer too heavy for CPU
+    use_lexicon: true
+    use_capitalisation_heuristic: true
+    redact_all_overlays: false
+  region_heuristics:
+    redact_lower_third_band: true
+    redact_corner_watermarks: true
+
+logo:
+  enabled: true
+  detector: "grounding_dino_mobile"             # MobileVit GroundingDINO variant
+  prompt: "logo . brand mark . watermark"
+  box_threshold: 0.35
+  text_threshold: 0.3
+  refine_with_sam: false                        # skip SAM on CPU
+  min_area_px: 64
+
+tracking:
+  enabled: true
+  algorithm: "bytetrack"
+  high_thresh: 0.5
+  low_thresh: 0.1
+  max_age_frames: 30
+  min_hits: 2
+  iou_match: 0.3
+  detect_every_n_frames:
+    face: 2
+    text: 10
+    logo: 10
+
+redaction:
+  default_style: "blur"
+  face_style: "blur"
+  text_style: "fill"
+  logo_style: "blur"
+  blur_kernel: 21
+  blur_sigma: 0
+  pixelate_blocks: 12
+  fill_match_luminance: true
+  feather_px: 2
+  temporal_smoothing_frames: 3
+
+identity_tokens:
+  enabled: false
+  embedder: "arcface_r50"
+  avatar_style: "colour_blob"
+
+evaluation:
+  iou_match_threshold: 0.5
+  reid_model: "arcface_r50"
+  reid_similarity_threshold: 0.45
+  ssim_window: 11
+  temporal_consistency_window: 5

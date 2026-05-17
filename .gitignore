@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.venv/
+venv/
+models/*.pt
+models/*.onnx
+*.mp4
+*.mkv
+*.mov
+.paddlex/
+.cache/
+README.old.md
+Miniforge3-MacOSX-arm64.sh

@@ -1,0 +1,44 @@
+# Core deps (pinned to the versions used to produce the benchmark results).
+# Note: torch/torchvision are provided by the pytorch base image in docker;
+# pip will reuse the existing install if a compatible version is present.
+
+# --- core ML ---
+torch>=2.3.0
+torchvision>=0.18.0
+numpy>=1.24,<2.0
+scipy>=1.11
+scikit-image>=0.22
+opencv-python-headless>=4.9
+pillow>=10.0
+
+# --- detection ---
+ultralytics>=8.2          # YOLOv8 (face weights are auto-downloaded)
+insightface>=0.7.3        # RetinaFace + ArcFace
+onnxruntime-gpu>=1.17     # insightface backend
+transformers>=4.40        # GroundingDINO HF port
+timm>=0.9.16
+segment-anything>=1.0     # SAM mask refinement
+
+# --- OCR ---
+paddlepaddle-gpu>=2.6     # CPU build: paddlepaddle
+paddleocr>=2.7
+
+# --- NLP brand classifier ---
+spacy>=3.7
+
+# --- video / IO ---
+yt-dlp>=2024.4.9
+av>=11.0                  # PyAV for some codec edge cases
+
+# --- config & CLI ---
+pyyaml>=6.0
+tqdm>=4.66
+
+# --- evaluation & reports ---
+pandas>=2.1
+matplotlib>=3.8
+reportlab>=4.0            # benchmark report PDF
+
+# --- testing ---
+pytest>=8.0
+pytest-cov>=4.1

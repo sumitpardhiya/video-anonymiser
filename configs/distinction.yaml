@@ -1,0 +1,24 @@
+# Distinction-tier overrides. Inherits everything from default.yaml.
+# Use with: python anonymise.py --config configs/distinction.yaml
+
+device:
+  batch_size: 16
+
+face:
+  conf_threshold: 0.25          # even lower threshold => higher recall
+  fallback_trigger_size_px: 28
+  pad_ratio: 0.20
+
+text:
+  brand_signals:
+    redact_all_overlays: true   # nuke every overlay -- max recall, slightly more FPs
+
+logo:
+  box_threshold: 0.22
+  text_threshold: 0.20
+
+tracking:
+  detect_every_n_frames:
+    face: 1
+    text: 3
+    logo: 3

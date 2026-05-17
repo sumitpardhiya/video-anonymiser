@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "description": "Benchmark manifest: 10 annotated clips spanning 5 domains. Drop annotated clips next to this file under data/clips/ and data/annotations/.",
+  "clips": [
+    {
+      "name": "news_lower_third_01",
+      "domain": "broadcast_tv",
+      "video": "data/clips/news_lower_third_01.mp4",
+      "annotations": "data/annotations/news_lower_third_01.json",
+      "notes": "Anchor + lower-third + corner watermark + face inset"
+    },
+    {
+      "name": "news_lower_third_02",
+      "domain": "broadcast_tv",
+      "video": "data/clips/news_lower_third_02.mp4",
+      "annotations": "data/annotations/news_lower_third_02.json",
+      "notes": "Two-anchor desk; non-Latin script (Korean) overlays"
+    },
+    {
+      "name": "youtube_vlog_01",
+      "domain": "youtube",
+      "video": "data/clips/youtube_vlog_01.mp4",
+      "annotations": "data/annotations/youtube_vlog_01.json",
+      "notes": "Single creator, product placements, on-screen captions"
+    },
+    {
+      "name": "youtube_tutorial_01",
+      "domain": "youtube",
+      "video": "data/clips/youtube_tutorial_01.mp4",
+      "annotations": "data/annotations/youtube_tutorial_01.json",
+      "notes": "Software walkthrough — heavy logo content, no faces"
+    },
+    {
+      "name": "interview_multilang_01",
+      "domain": "youtube",
+      "video": "data/clips/interview_multilang_01.mp4",
+      "annotations": "data/annotations/interview_multilang_01.json",
+      "notes": "Bilingual lower-thirds (English + Arabic)"
+    },
+    {
+      "name": "vertical_ugc_01",
+      "domain": "social_ugc",
+      "video": "data/clips/vertical_ugc_01.mp4",
+      "annotations": "data/annotations/vertical_ugc_01.json",
+      "notes": "Vertical 9:16, shaky cam, TikTok-style text stickers"
+    },
+    {
+      "name": "vertical_ugc_02",
+      "domain": "social_ugc",
+      "video": "data/clips/vertical_ugc_02.mp4",
+      "annotations": "data/annotations/vertical_ugc_02.json",
+      "notes": "Heavy compression, vehicle brand visible on multiple cars"
+    },
+    {
+      "name": "dashcam_day_01",
+      "domain": "street_cctv",
+      "video": "data/clips/dashcam_day_01.mp4",
+      "annotations": "data/annotations/dashcam_day_01.json",
+      "notes": "Daytime dashcam, multiple pedestrians, storefront signage"
+    },
+    {
+      "name": "cctv_night_01",
+      "domain": "street_cctv",
+      "video": "data/clips/cctv_night_01.mp4",
+      "annotations": "data/annotations/cctv_night_01.json",
+      "notes": "Night-vision wide-angle, IR illumination, sparse pedestrians"
+    },
+    {
+      "name": "crowd_news_03",
+      "domain": "broadcast_tv",
+      "video": "data/clips/crowd_news_03.mp4",
+      "annotations": "data/annotations/crowd_news_03.json",
+      "notes": "Press conference crowd shot — small faces stress-test"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "clip": "news_lower_third_01",
+  "width": 1280,
+  "height": 720,
+  "fps": 25.0,
+  "frames": {
+    "0": {
+      "faces": [
+        [540, 180, 720, 360]
+      ],
+      "text": [
+        [40, 600, 880, 680, "BREAKING NEWS"],
+        [40, 670, 880, 705, "ACME Corp announces..."]
+      ],
+      "logos": [
+        [1180, 30, 1250, 100, "channel-watermark"]
+      ]
+    },
+    "25": {
+      "faces": [
+        [550, 185, 730, 365]
+      ],
+      "text": [
+        [40, 600, 880, 680, "BREAKING NEWS"],
+        [40, 670, 880, 705, "ACME Corp announces..."]
+      ],
+      "logos": [
+        [1180, 30, 1250, 100, "channel-watermark"]
+      ]
+    }
+  }
+}

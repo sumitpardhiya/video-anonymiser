@@ -1,0 +1,36 @@
+name: video-anonymiser
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - ffmpeg
+  - pytorch=2.3.*
+  - torchvision=0.18.*
+  - pytorch-cuda=12.1
+  - numpy<2.0
+  - scipy>=1.11
+  - scikit-image>=0.22
+  - opencv>=4.9
+  - pillow>=10
+  - pandas>=2.1
+  - matplotlib>=3.8
+  - tqdm>=4.66
+  - pyyaml>=6
+  - pip:
+      - ultralytics>=8.2
+      - insightface>=0.7.3
+      - onnxruntime-gpu>=1.17
+      - transformers>=4.40
+      - timm>=0.9.16
+      - segment-anything>=1.0
+      - paddlepaddle-gpu>=2.6
+      - paddleocr>=2.7
+      - spacy>=3.7
+      - yt-dlp>=2024.4.9
+      - av>=11.0
+      - reportlab>=4.0
+      - pytest>=8.0
